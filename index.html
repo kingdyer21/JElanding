@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JELandingPro | Páginas que Venden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --negro:        #0A0A0A;
+      --negro-medio:  #111111;
+      --negro-suave:  #1A1A1A;
+      --dorado:       #C9A84C;
+      --dorado-claro: #E8C96A;
+      --dorado-opaco: rgba(201,168,76,0.12);
+      --blanco:       #F5F0E8;
+      --gris:         #888880;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVEGACIÓN ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6vw;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--dorado); }
+
+    .nav-cta {
+      background: var(--dorado);
+      color: var(--negro);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--dorado-claro); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 6vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-lines {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-glow {
+      position: absolute; top: -20%; right: -10%;
+      width: 55vw; height: 55vw; max-width: 700px; max-height: 700px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1.6rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 1px;
+      background: var(--dorado);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.6rem;
+    }
+    .hero-title .gold { color: var(--dorado); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: rgba(245,240,232,0.65);
+      max-width: 520px;
+      margin-bottom: 2.8rem;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      background: var(--dorado);
+      color: var(--negro);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--dorado-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.38);
+    }
+    .btn-primary svg { flex-shrink: 0; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--blanco);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(245,240,232,0.2);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--dorado); border-color: var(--dorado); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--dorado);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem; color: var(--gris);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ── DIAGONAL DIVIDER ── */
+    .divider-gold {
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+      position: relative; overflow: hidden;
+    }
+    .divider-gold::after {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shimmer 2.5s ease-in-out infinite;
+    }
+    @keyframes shimmer { to { left: 200%; } }
+
+    /* ── PROBLEMA / PROMESA ── */
+    #problema {
+      padding: 6rem 6vw;
+      background: var(--negro-medio);
+      position: relative;
+    }
+
+    .section-tag {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .problema-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .problema-copy p {
+      color: rgba(245,240,232,0.6);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .problema-copy p strong { color: var(--dorado); font-weight: 600; }
+
+    .problema-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+    .problema-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--dorado-opaco);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-left: 3px solid var(--dorado);
+      padding: 1rem 1.2rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .problema-list li .check {
+      color: var(--dorado); font-size: 1rem;
+      flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .problema-list li p { font-size: 0.92rem; color: rgba(245,240,232,0.8); margin: 0; }
+    .problema-list li strong { color: var(--blanco); }
+
+    /* ── SERVICIOS ── */
+    #servicios {
+      padding: 6rem 6vw;
+      background: var(--negro);
+    }
+
+    .servicios-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+    .servicios-header .section-title { margin-bottom: 0.8rem; }
+    .servicios-header p { color: var(--gris); font-size: 0.95rem; }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .servicio-card {
+      background: var(--negro-suave);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 2rem 1.8rem;
+      border-radius: 4px;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .servicio-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .servicio-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .servicio-card:hover::before { opacity: 1; }
+
+    .servicio-card.featured {
+      border-color: var(--dorado);
+      background: rgba(201,168,76,0.06);
+    }
+    .servicio-card.featured::before { opacity: 1; }
+
+    .card-badge {
+      display: inline-block;
+      background: var(--dorado);
+      color: var(--negro);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      background: var(--dorado-opaco);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      color: var(--blanco);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.55);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .card-features li {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.7);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card-features li::before {
+      content: '✦';
+      color: var(--dorado);
+      font-size: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    /* ── POR QUÉ YO ── */
+    #porqué {
+      padding: 6rem 6vw;
+      background: var(--negro-medio);
+    }
+
+    .porqué-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .porqué-left .section-title { margin-bottom: 1.5rem; }
+
+    .porqué-texto {
+      color: rgba(245,240,232,0.6);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .diferenciadores { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
+    .dif-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .dif-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: rgba(201,168,76,0.25);
+      line-height: 1;
+      min-width: 2.5rem;
+    }
+    .dif-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blanco);
+      margin-bottom: 0.2rem;
+    }
+    .dif-text span { font-size: 0.82rem; color: var(--gris); }
+
+    .porqué-right { display: flex; flex-direction: column; gap: 1rem; }
+
+    .quote-box {
+      background: var(--dorado-opaco);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-left: 4px solid var(--dorado);
+      padding: 1.8rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .quote-box p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--blanco);
+      margin-bottom: 0.8rem;
+    }
+    .quote-box span { font-size: 0.78rem; color: var(--gris); }
+
+    .metric-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .metric-box {
+      background: var(--negro-suave);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 1.4rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .metric-box .metric-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dorado);
+      line-height: 1;
+    }
+    .metric-box .metric-label { font-size: 0.75rem; color: var(--gris); margin-top: 0.3rem; }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      padding: 7rem 6vw;
+      background: var(--negro);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glow {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta-final .section-title {
+      max-width: 640px;
+      margin: 0 auto 1.2rem;
+      position: relative;
+    }
+    #cta-final .section-title .gold { color: var(--dorado); }
+
+    #cta-final .cta-sub {
+      color: var(--gris);
+      font-size: 1rem;
+      max-width: 420px;
+      margin: 0 auto 2.8rem;
+      position: relative;
+    }
+
+    .cta-btn-wrap { position: relative; display: flex; justify-content: center; }
+
+    .btn-cta-grande {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: var(--dorado);
+      color: var(--negro);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1.2rem 3rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 6px 36px rgba(201,168,76,0.3);
+      position: relative;
+    }
+    .btn-cta-grande:hover {
+      background: var(--dorado-claro);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 48px rgba(201,168,76,0.45);
+    }
+
+    .cta-note {
+      font-size: 0.78rem;
+      color: rgba(136,136,128,0.7);
+      margin-top: 1.2rem;
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 6vw;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .footer-logo span { color: var(--dorado); }
+    footer p { font-size: 0.78rem; color: var(--gris); }
+
+    /* ── WHATSAPP FLOTANTE ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 999;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: pulse-wa 2s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.55); animation: none; }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 36px rgba(37,211,102,0.65); }
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .problema-grid { grid-template-columns: 1fr; }
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+      .porqué-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .servicios-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      nav { padding: 1rem 5vw; }
+      #hero, #problema, #servicios, #porqué, #cta-final { padding-left: 5vw; padding-right: 5vw; }
+      .metric-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .divider-gold::after, .wa-float { animation: none; }
+      .reveal { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <div class="nav-logo">JELanding<span>Pro</span></div>
+  <a href="https://wa.me/573XXXXXXXXX?text=Hola,%20quiero%20información%20sobre%20una%20landing%20page%20para%20mi%20negocio."
+     class="nav-cta" target="_blank" rel="noopener">
+    Cotizar ahora
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal">Diseño Web Profesional</p>
+    <h1 class="hero-title reveal">
+      Tu negocio merece<br>
+      una página que<br>
+      <span class="gold">realmente venda.</span>
+    </h1>
+    <p class="hero-sub reveal">
+      Diseño landing pages a medida que convierten visitantes en clientes.
+      Sin plantillas genéricas. Sin costos de mantenimiento. Resultados desde el primer día.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="https://wa.me/573XXXXXXXXX?text=Hola,%20quiero%20una%20landing%20page%20para%20mi%20negocio.%20¿Cómo%20iniciamos?"
+         class="btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.852L0 24l6.336-1.482A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.8a9.789 9.789 0 01-5.012-1.378l-.36-.213-3.728.872.936-3.618-.235-.372A9.786 9.786 0 012.2 12C2.2 6.589 6.589 2.2 12 2.2S21.8 6.589 21.8 12 17.411 21.8 12 21.8z"/>
+        </svg>
+        Quiero mi landing page
+      </a>
+      <a href="#servicios" class="btn-ghost">Ver servicios ↓</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">72h</div>
+        <div class="stat-label">Entrega promedio</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Diseño a medida</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0$</div>
+        <div class="stat-label">Costo de mantenimiento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<!-- PROBLEMA / PROMESA -->
+<section id="problema">
+  <div class="problema-grid">
+    <div class="problema-copy reveal">
+      <p class="section-tag">¿Por qué necesitas una landing page?</p>
+      <h2 class="section-title">Tu competencia ya tiene presencia digital. <span style="color:var(--dorado)">¿Y tú?</span></h2>
+      <p>Tener solo redes sociales <strong>no es suficiente</strong> hoy. Los clientes buscan en Google y si no apareces —o tu página no convence— el dinero se va a otro lado.</p>
+      <p>Una landing page bien diseñada trabaja <strong>las 24 horas por ti</strong>, posiciona tu marca como profesional y guía al cliente directamente a comprar o contactarte.</p>
+    </div>
+    <ul class="problema-list reveal">
+      <li>
+        <span class="check">✦</span>
+        <p><strong>Primera impresión profesional.</strong> El 94% de los usuarios juzga un negocio por su presencia en línea antes de contactarlo.</p>
+      </li>
+      <li>
+        <span class="check">✦</span>
+        <p><strong>Capta clientes mientras duermes.</strong> Tu página vende, informa y convierte sin que tengas que estar disponible.</p>
+      </li>
+      <li>
+        <span class="check">✦</span>
+        <p><strong>Diferénciate al instante.</strong> Una landing página bien hecha transmite confianza y hace que el cliente elija pagarte a ti, no al de más barato.</p>
+      </li>
+      <li>
+        <span class="check">✦</span>
+        <p><strong>Comparte en tus redes.</strong> Un solo enlace que resume todo tu negocio, listo para WhatsApp, Instagram o Facebook.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header reveal">
+    <p class="section-tag">Servicios</p>
+    <h2 class="section-title">Elige la página perfecta<br>para tu negocio</h2>
+    <p>Cada proyecto es único. Trabajo contigo para entender tu producto y diseñar una página que conecte con tus clientes ideales.</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card reveal">
+      <div class="card-icon">⚡</div>
+      <h3 class="card-title">Landing Express</h3>
+      <p class="card-desc">Ideal para emprendedores y negocios que necesitan presencia digital rápida y efectiva.</p>
+      <ul class="card-features">
+        <li>Diseño personalizado 1 página</li>
+        <li>Botón directo a WhatsApp</li>
+        <li>Adaptado a celular y PC</li>
+        <li>Entrega en 48–72 horas</li>
+        <li>1 revisión incluida</li>
+      </ul>
+    </div>
+    <div class="servicio-card featured reveal">
+      <span class="card-badge">Más popular</span>
+      <div class="card-icon">🏆</div>
+      <h3 class="card-title">Landing Premium</h3>
+      <p class="card-desc">Para negocios que buscan impacto máximo y diferenciarse visualmente de su competencia.</p>
+      <ul class="card-features">
+        <li>Diseño exclusivo multicategoría</li>
+        <li>Animaciones y efectos visuales</li>
+        <li>Sección de testimonios / portafolio</li>
+        <li>Integración con WhatsApp Business</li>
+        <li>2 revisiones incluidas</li>
+        <li>Soporte post-entrega 7 días</li>
+      </ul>
+    </div>
+    <div class="servicio-card reveal">
+      <div class="card-icon">🚀</div>
+      <h3 class="card-title">Página Corporativa</h3>
+      <p class="card-desc">Sitio web completo para empresas, marcas consolidadas o proyectos de alto nivel.</p>
+      <ul class="card-features">
+        <li>Varias secciones y páginas</li>
+        <li>Identidad visual de marca</li>
+        <li>Formularios de contacto</li>
+        <li>Optimización básica SEO</li>
+        <li>3 revisiones incluidas</li>
+        <li>Soporte post-entrega 15 días</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<!-- POR QUÉ YO -->
+<section id="porqué">
+  <div class="porqué-grid">
+    <div class="porqué-left reveal">
+      <p class="section-tag">Por qué trabajar conmigo</p>
+      <h2 class="section-title">No solo te entrego código.<br><span style="color:var(--dorado)">Te entrego resultados.</span></h2>
+      <p class="porqué-texto">Cada landing page que diseño tiene un único objetivo: que el visitante tome acción. Ya sea escribirte por WhatsApp, llamarte o comprarte al instante.</p>
+      <div class="diferenciadores">
+        <div class="dif-item">
+          <span class="dif-num">01</span>
+          <div class="dif-text">
+            <strong>Diseño enfocado en conversión</strong>
+            <span>Cada elemento de la página tiene un propósito: llevar al cliente a contactarte.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <span class="dif-num">02</span>
+          <div class="dif-text">
+            <strong>Comunicación directa y ágil</strong>
+            <span>Proceso simple por WhatsApp. Sin burocracia, sin esperas eternas.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <span class="dif-num">03</span>
+          <div class="dif-text">
+            <strong>Entrega rápida y sin sorpresas</strong>
+            <span>Cumples fechas. Tu cliente también las necesita. Entrego en el tiempo acordado.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="porqué-right reveal">
+      <div class="quote-box">
+        <p>"Una buena landing page no es la más bonita — es la que hace que el cliente saque el teléfono y te escriba."</p>
+        <span>— Filosofía de trabajo</span>
+      </div>
+      <div class="metric-row">
+        <div class="metric-box">
+          <div class="metric-val">48h</div>
+          <div class="metric-label">Tiempo mínimo de entrega</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">∞</div>
+          <div class="metric-label">Sectores que atendemos</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">100%</div>
+          <div class="metric-label">Responsive & mobile</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">1 link</div>
+          <div class="metric-label">Para compartir en redes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-glow"></div>
+  <p class="section-tag reveal">¿Listo para empezar?</p>
+  <h2 class="section-title reveal">
+    Tu negocio necesita<br>
+    una página que <span class="gold">cierre ventas hoy.</span>
+  </h2>
+  <p class="cta-sub reveal">
+    Escríbeme ahora por WhatsApp y te doy una cotización en menos de 2 horas.
+    Sin compromiso, sin letra pequeña.
+  </p>
+  <div class="cta-btn-wrap reveal">
+    <a href="https://wa.me/573XXXXXXXXX?text=Hola,%20vi%20tu%20página%20y%20quiero%20una%20landing%20page%20para%20mi%20negocio.%20¿Me%20das%20información?"
+       class="btn-cta-grande" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.852L0 24l6.336-1.482A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.8a9.789 9.789 0 01-5.012-1.378l-.36-.213-3.728.872.936-3.618-.235-.372A9.786 9.786 0 012.2 12C2.2 6.589 6.589 2.2 12 2.2S21.8 6.589 21.8 12 17.411 21.8 12 21.8z"/>
+      </svg>
+      Cotizar mi landing page
+    </a>
+  </div>
+  <p class="cta-note reveal">Respondo de lunes a sábado · Cotización gratuita y sin compromiso</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JELanding<span>Pro</span></div>
+  <p>© 2025 · Diseño web que vende</p>
+  <p style="font-size:0.75rem;color:var(--gris);">Hecho con propósito, entregado con resultados.</p>
+</footer>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/573XXXXXXXXX?text=Hola,%20quiero%20información%20sobre%20una%20landing%20page%20para%20mi%20negocio."
+   class="wa-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.852L0 24l6.336-1.482A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.8a9.789 9.789 0 01-5.012-1.378l-.36-.213-3.728.872.936-3.618-.235-.372A9.786 9.786 0 012.2 12C2.2 6.589 6.589 2.2 12 2.2S21.8 6.589 21.8 12 17.411 21.8 12 21.8z"/>
+  </svg>
+</a>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger cards within same section
+  document.querySelectorAll('.servicios-grid .servicio-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.12}s`;
+  });
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(10,10,10,0.98)'
+      : 'rgba(10,10,10,0.92)';
+  });
+</script>
+</body>
+</html>
