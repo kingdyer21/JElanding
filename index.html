@@ -537,6 +537,32 @@
       .divider-gold::after, .wa-float { animation: none; }
       .reveal { transition: none; }
     }
+    /* ── REDES SOCIALES ── */
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 2px;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+    .social-links a:hover {
+      background: var(--dorado);
+      color: var(--negro);
+      border-color: var(--dorado);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
@@ -760,11 +786,43 @@
     </a>
   </div>
   <p class="cta-note reveal">Respondo de lunes a sábado · Cotización gratuita y sin compromiso</p>
+  <div class="social-links">
+  <a href="https://www.instagram.com/jwolf9916/" target="_blank" rel="noopener" aria-label="Instagram de J-WOLF STUDIO">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+    </svg>
+    Instagram
+  </a>
+  <a href="https://www.facebook.com/jwolf.studio" target="_blank" rel="noopener" aria-label="Facebook de J-WOLF STUDIO">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+    Facebook
+  </a>
+</div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">JELanding<span>Pro</span></div>
+  <div class="social-links">
+  <a href="https://www.instagram.com/jwolf9916/" target="_blank" rel="noopener" aria-label="Instagram de J-WOLF STUDIO">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+    </svg>
+    Instagram
+  </a>
+  <a href="https://www.facebook.com/jwolf.studio" target="_blank" rel="noopener" aria-label="Facebook de J-WOLF STUDIO">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+    Facebook
+  </a>
+</div>
   <p>© 2025 · Diseño web que vende</p>
   <p style="font-size:0.75rem;color:var(--gris);">Hecho con propósito, entregado con resultados.</p>
 </footer>
